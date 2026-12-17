@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas List 🎄</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; overflow: hidden;
+    display: grid; place-items: center;
+    font-family: system-ui, -apple-system, sans-serif;
+    color: #fff; text-align: center;
+    background: radial-gradient(circle at top, #246b4b, #082b25 70%);
+  }
+  .content { position: relative; z-index: 2; padding: 2rem; }
+  h1 { font-size: clamp(2.3rem, 8vw, 4.5rem); margin: 0 0 .5rem; }
+  p { font-size: 1.2rem; margin: 0 0 1.8rem; }
+  a {
+    display: inline-block; padding: 1rem 1.6rem; border-radius: 999px;
+    background: #c62828; color: white; text-decoration: none;
+    font-weight: 700; font-size: 1.1rem;
+    box-shadow: 0 5px 0 #861b1b;
+  }
+  a:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+  .present {
+    position: fixed; top: -90px; z-index: 1; pointer-events: none;
+    animation: fall linear forwards;
+    filter: drop-shadow(0 4px 3px #0005);
+  }
+  @keyframes fall {
+    to { transform: translate3d(var(--drift), 115vh, 0) rotate(var(--spin)); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .present { animation-duration: 8s !important; }
+  }
+</style>
+</head>
+<body>
+<main class="content">
+  <h1>🎄 Merry Christmas! 🎄</h1>
+  <p>Your Christmas surprise is here.</p>
+  <a href="https://www.icloud.com/notes/074oUD0q4FPAqnbKFlkfUrtiQ#Christmas_List" target="_blank" rel="noopener">🎁 View Christmas List</a>
+</main>
+<script>
+  const gifts = ["🎁", "🎄", "⭐", "🎅", "🔔"];
+  function dropGift() {
+    const gift = document.createElement("span");
+    gift.className = "present";
+    gift.textContent = gifts[Math.floor(Math.random() * gifts.length)];
+    gift.style.left = Math.random() * 100 + "vw";
+    gift.style.fontSize = (28 + Math.random() * 34) + "px";
+    gift.style.setProperty("--drift", (Math.random() * 180 - 90) + "px");
+    gift.style.setProperty("--spin", (Math.random() * 720 - 360) + "deg");
+    gift.style.animationDuration = (3.5 + Math.random() * 4) + "s";
+    document.body.appendChild(gift);
+    gift.addEventListener("animationend", () => gift.remove());
+  }
+  for (let i = 0; i < 24; i++) {
+    setTimeout(dropGift, i * 170);
+  }
+  setInterval(dropGift, 330);
+</script>
+</body>
+</html>
